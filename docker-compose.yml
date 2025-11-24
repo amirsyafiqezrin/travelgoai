@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  dev:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - .:/app:delegated
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm ci --silent && npm run dev -- --host 0.0.0.0"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    restart: unless-stopped
